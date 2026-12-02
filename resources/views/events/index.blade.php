@@ -209,7 +209,7 @@
         </div>
         <div><label class="label">Tanggal Mulai</label><input type="date" name="start_date" value="{{ old('start_date') }}" class="input" required></div>
         <div><label class="label">Tanggal Selesai</label><input type="date" name="end_date" value="{{ old('end_date') }}" class="input"></div>
-        <div><label class="label">Contract Value</label><input type="number" step="0.01" name="contract_value" value="{{ old('contract_value') }}" class="input" placeholder="0"></div>
+        <div><label class="label">Contract Value</label><input type="text" inputmode="decimal" autocomplete="off" data-money name="contract_value" value="{{ old('contract_value') }}" class="input" placeholder="0"></div>
         <div><label class="label">Target Pengunjung</label><input type="number" name="target_visitors" value="{{ old('target_visitors', 0) }}" class="input" min="0"></div>
         <div><label class="label">Target Lead</label><input type="number" name="target_leads" value="{{ old('target_leads', 0) }}" class="input" min="0"></div>
         <div><label class="label">Target Unit</label><input type="number" name="target_units" value="{{ old('target_units', 0) }}" class="input" min="0"></div>

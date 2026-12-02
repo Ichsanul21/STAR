@@ -107,7 +107,7 @@
                         </div>
                         <div>
                             <label class="label">Harga Satuan</label>
-                            <input type="number" step="0.01" name="unit_price" class="input" required value="0">
+                            <input type="text" inputmode="decimal" autocomplete="off" data-money name="unit_price" class="input" required value="0">
                         </div>
                         <div>
                             <label class="label">Task Group</label>

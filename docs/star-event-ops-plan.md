@@ -543,7 +543,10 @@ Replace the "Current state" and planned commands with verified commands, and add
 - Global search across modules; CSV exports that follow filters; bulk expense approval.
 - Toast feedback, conflict reload banner, route progress bar, mobile bottom nav, empty states.
 - Jira-like Gantt: zoom levels, today marker, weekend shading, sticky task column, click-to-edit modal, and S-Curve (planned vs actual).
-- Master Data can create dealers/users (Super Admin); Settings covers profile, password, app info, and EO Admin auto-numbering formats for event/invoice/SPK/report.
+- Master Data manages users and lookups; clients/dealers are created from the Clients module (Super Admin/EO Admin/Dev) with dealer edit/toggle still available where allowed.
+- Client creation uses the Clients module modal; Master Data no longer exposes a create-dealer form.
+- Money inputs use Indonesian thousand separators (`.`) with request-level normalization before validation.
+- My Tasks exposes per-task Update Progress modals using the forward-only task advance flow.
 - Auto-numbering uses locked `number_sequences`, configurable token formats, and collision skipping; report numbers appear on the report list, PDF cover, portal, and filenames.
 - Dynamic UI/PDF watermark uses `app_settings` and is configured in Dev Tools (on/off, login visibility, text, opacity, color, speed, font size, presets); PDF snapshots keep the watermark context captured at generation time.
 - Developer Console is split into a sectioned subnav (overview, impersonation, maintenance, data, sync, logs, features, SQL, numbering, watermark) with a read-only SQL runner (`SELECT/SHOW/DESCRIBE/EXPLAIN` only).

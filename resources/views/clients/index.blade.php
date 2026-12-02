@@ -8,7 +8,12 @@
         <h1 class="text-3xl font-extrabold tracking-tight">Clients / Dealer</h1>
         <p class="mt-1 text-sm" style="color: var(--muted)">Profil dealer, riwayat event, dan ringkasan finansial.</p>
     </div>
-    <a href="{{ route('global.export', ['type' => 'clients']) }}" class="btn btn-secondary">Export CSV</a>
+    <div class="flex flex-wrap gap-2">
+        @if (auth()->user()->isAdmin())
+            <button type="button" class="btn btn-primary" data-modal-target="createClientModal">+ Tambah Client</button>
+        @endif
+        <a href="{{ route('global.export', ['type' => 'clients']) }}" class="btn btn-secondary">Export CSV</a>
+    </div>
 </div>
 
 <div class="card mb-4 p-4">
@@ -62,4 +67,42 @@
 </div>
 
 <div class="mt-4">{{ $dealers->links() }}</div>
+
+@if (auth()->user()->isAdmin())
+    <x-modal id="createClientModal" title="Tambah Client / Dealer" size="lg" :open="$errors->has('code') || $errors->has('name')">
+        <form method="POST" action="{{ route('clients.store') }}" class="grid gap-3 md:grid-cols-2">
+            @csrf
+            <div>
+                <label class="label">Kode</label>
+                <input name="code" value="{{ old('code') }}" class="input" required placeholder="BDG-01">
+                @error('code')<div class="mt-1 text-xs" style="color: var(--danger)">{{ $message }}</div>@enderror
+            </div>
+            <div>
+                <label class="label">Nama</label>
+                <input name="name" value="{{ old('name') }}" class="input" required placeholder="Honda Bandung">
+                @error('name')<div class="mt-1 text-xs" style="color: var(--danger)">{{ $message }}</div>@enderror
+            </div>
+            <div>
+                <label class="label">Kota</label>
+                <input name="city" value="{{ old('city') }}" class="input" data-autocomplete data-remote="{{ route('lookup.cities') }}" data-creatable>
+            </div>
+            <div>
+                <label class="label">Telepon</label>
+                <input name="phone" value="{{ old('phone') }}" class="input">
+            </div>
+            <div class="md:col-span-2">
+                <label class="label">Alamat</label>
+                <input name="address" value="{{ old('address') }}" class="input">
+            </div>
+            <div class="md:col-span-2">
+                <label class="label">PIC</label>
+                <input name="pic_name" value="{{ old('pic_name') }}" class="input">
+            </div>
+            <div class="flex justify-end gap-2 md:col-span-2">
+                <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+                <button class="btn btn-primary" type="submit">Simpan Client</button>
+            </div>
+        </form>
+    </x-modal>
+@endif
 @endsection

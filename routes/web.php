@@ -52,14 +52,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/my-tasks', [GlobalController::class, 'myTasks'])->name('global.my-tasks');
     Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
     Route::get('/clients/{dealer}', [ClientController::class, 'show'])->name('clients.show');
-    Route::patch('/clients/{dealer}', [ClientController::class, 'update'])->name('clients.update');
+    Route::post('/clients', [ClientController::class, 'store'])->name('clients.store');
+Route::patch('/clients/{dealer}', [ClientController::class, 'update'])->name('clients.update');
     Route::get('/budget', [GlobalController::class, 'budget'])->name('global.budget');
     Route::get('/expenses', [GlobalController::class, 'expenses'])->name('global.expenses');
     Route::get('/payments', [GlobalController::class, 'payments'])->name('global.payments');
     Route::get('/documents', [GlobalController::class, 'documents'])->name('global.documents');
     Route::get('/reports', [GlobalController::class, 'reports'])->name('global.reports');
     Route::get('/master-data', [GlobalController::class, 'masterData'])->name('global.master-data');
-    Route::post('/master-data/dealers', [GlobalController::class, 'storeDealer'])->name('global.dealers.store');
     Route::patch('/master-data/dealers/{dealer}', [GlobalController::class, 'updateDealer'])->name('global.dealers.update');
     Route::post('/master-data/dealers/{dealer}/toggle', [GlobalController::class, 'toggleDealer'])->name('global.dealers.toggle');
     Route::post('/master-data/users', [GlobalController::class, 'storeUser'])->name('global.users.store');

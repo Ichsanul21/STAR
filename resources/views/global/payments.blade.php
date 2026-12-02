@@ -87,7 +87,7 @@
                     @endforeach
                 </select>
             </div>
-            <div><label class="label">Amount</label><input type="number" step="0.01" name="amount" class="input" required value="{{ old('amount') }}" data-invoice-amount></div>
+            <div><label class="label">Amount</label><input type="text" inputmode="decimal" autocomplete="off" data-money name="amount" class="input" required value="{{ old('amount') }}" data-invoice-amount></div>
             <div class="md:col-span-2"><label class="label">Deskripsi</label><input name="description" class="input" value="{{ old('description') }}" placeholder="Pembayaran 50% event"></div>
             <div><label class="label">Due Date</label><input type="date" name="due_date" class="input" value="{{ old('due_date') }}"></div>
             <div class="md:col-span-3 flex justify-end gap-2">
@@ -112,7 +112,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div><label class="label">Amount</label><input type="number" step="0.01" name="amount" class="input" required value="{{ old('amount') }}" data-payment-amount></div>
+                <div><label class="label">Amount</label><input type="text" inputmode="decimal" autocomplete="off" data-money name="amount" class="input" required value="{{ old('amount') }}" data-payment-amount></div>
                 <div><label class="label">Tanggal</label><input type="datetime-local" name="paid_at" class="input" required value="{{ now()->format('Y-m-d\TH:i') }}"></div>
                 <div>
                     <label class="label">Metode</label>

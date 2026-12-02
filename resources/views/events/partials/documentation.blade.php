@@ -168,7 +168,7 @@
             @foreach (['visitors' => 'Pengunjung', 'leads' => 'Leads', 'test_drives' => 'Test Drive', 'spk' => 'SPK', 'units_sold' => 'Unit', 'handover' => 'Handover'] as $field => $label)
                 <div><label class="label">{{ $label }}</label><input type="number" min="0" name="{{ $field }}" value="{{ $event->result?->{$field} ?? 0 }}" class="input"></div>
             @endforeach
-            <div class="sm:col-span-2"><label class="label">Revenue</label><input type="number" step="0.01" min="0" name="revenue" value="{{ $event->result?->revenue ?? 0 }}" class="input"></div>
+            <div class="sm:col-span-2"><label class="label">Revenue</label><input type="text" inputmode="decimal" autocomplete="off" data-money name="revenue" value="{{ $event->result?->revenue ?? 0 }}" class="input"></div>
             <div class="sm:col-span-2"><label class="label">Catatan</label><input name="notes" value="{{ $event->result?->notes }}" class="input"></div>
             <div class="sm:col-span-3 xl:col-span-6"><button class="btn btn-primary btn-sm" type="submit">Simpan Hasil</button></div>
         </form>

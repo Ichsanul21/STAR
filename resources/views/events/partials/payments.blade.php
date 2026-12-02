@@ -78,7 +78,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div><label class="label">Amount</label><input type="number" step="0.01" name="amount" class="input" required value="{{ old('amount', $remaining) }}"></div>
+                <div><label class="label">Amount</label><input type="text" inputmode="decimal" autocomplete="off" data-money name="amount" class="input" required value="{{ old('amount', $remaining) }}"></div>
                 <div class="md:col-span-2"><label class="label">Deskripsi</label><input name="description" class="input" placeholder="Pembayaran 50% event"></div>
                 <div><label class="label">Due Date</label><input type="date" name="due_date" class="input"></div>
                 <div class="md:col-span-3 flex justify-end gap-2"><button type="button" class="btn btn-secondary" data-modal-close>Batal</button><button class="btn btn-primary" type="submit">Buat Invoice</button></div>
@@ -90,7 +90,7 @@
                 <x-modal id="paymentInvoice{{ $invoice->id }}" title="Catat Pembayaran {{ $invoice->invoice_number }}" size="lg">
                     <form method="POST" action="{{ route('payments.store', $invoice) }}" enctype="multipart/form-data" class="grid gap-3 sm:grid-cols-2">
                         @csrf
-                        <div><label class="label">Amount</label><input type="number" step="0.01" name="amount" class="input" required value="{{ $invoice->balance() }}"></div>
+                        <div><label class="label">Amount</label><input type="text" inputmode="decimal" autocomplete="off" data-money name="amount" class="input" required value="{{ $invoice->balance() }}"></div>
                         <div><label class="label">Tanggal</label><input type="datetime-local" name="paid_at" class="input" required value="{{ now()->format('Y-m-d\TH:i') }}"></div>
                         <div><label class="label">Metode</label><select name="method" class="input"><option value="transfer">Transfer</option><option value="cash">Cash</option><option value="cheque">Cheque</option></select></div>
                         <div><label class="label">Bukti</label><input type="file" name="proof" class="input" accept=".jpg,.jpeg,.png,.pdf"></div>

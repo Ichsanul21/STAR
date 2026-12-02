@@ -192,24 +192,6 @@ class GlobalController extends Controller
         return back()->with('success', $lookup->is_active ? 'Pilihan diaktifkan.' : 'Pilihan dinonaktifkan.');
     }
 
-    public function storeDealer(Request $request)
-    {
-        abort_unless(auth()->user()->isSuperAdmin() || auth()->user()->isDev(), 403);
-
-        $data = $request->validate([
-            'code' => ['required', 'string', 'max:40', 'unique:dealers,code'],
-            'name' => ['required', 'string', 'max:120'],
-            'city' => ['nullable', 'string', 'max:80'],
-            'address' => ['nullable', 'string', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:40'],
-            'pic_name' => ['nullable', 'string', 'max:120'],
-        ]);
-
-        Dealer::create($data + ['is_active' => true]);
-
-        return back()->with('success', 'Dealer ditambahkan.');
-    }
-
     public function storeUser(Request $request)
     {
         abort_unless(auth()->user()->isSuperAdmin() || auth()->user()->isDev(), 403);

@@ -12,13 +12,6 @@ const wirePlaceholder = (ts, placeholder) => {
 
     ts.on('focus', () => update(true));
     ts.on('open', () => update(true));
-    ts.on('open', () => {
-        if (!ts.dropdown.querySelector('.option') && Object.keys(ts.options).length > 0) {
-            ts.refreshOptions(false);
-        }
-
-        ts.positionDropdown();
-    });
     ts.on('blur', () => update(false));
     ts.on('close', () => update(false));
     ts.on('change', () => update(ts.isOpen));
@@ -86,10 +79,18 @@ const enhance = (el) => {
         settings.shouldLoad = () => true;
     }
 
-    const ts = new TomSelect(el, settings);
-    wirePlaceholder(ts, settings.placeholder);
-};
+    try {
+        const ts = new TomSelect(el, settings);
+        wirePlaceholder(ts, settings.placeholder);
+    } catch (error) {
+        if (required) {
+            el.setAttribute('required', 'required');
+        }
 
+        el.dataset.native = '1';
+        console.error('Tom Select failed to initialise', error);
+    }
+};
 const enhanceAll = (root = document) => {
     root.querySelectorAll('select').forEach(enhance);
     root.querySelectorAll('input[data-autocomplete]').forEach((input) => {
@@ -150,8 +151,13 @@ const enhanceAll = (root = document) => {
             settings.shouldLoad = () => true;
         }
 
-        const ts = new TomSelect(input, settings);
-        wirePlaceholder(ts, settings.placeholder);
+        try {
+            const ts = new TomSelect(input, settings);
+            wirePlaceholder(ts, settings.placeholder);
+        } catch (error) {
+            input.dataset.native = '1';
+            console.error('Tom Select failed to initialise', error);
+        }
     });
 };
 
@@ -179,5 +185,27 @@ document.addEventListener('submit', (event) => {
 }, true);
 
 window.starEnhanceSelects = enhanceAll;
+
+// Dialogs start hidden; recalibrate width/options once they are shown.
+document.addEventListener('toggle', (event) => {
+    const dialog = event.target;
+
+    if (!(dialog instanceof HTMLDialogElement) || !dialog.open) {
+        return;
+    }
+
+    requestAnimationFrame(() => {
+        dialog.querySelectorAll('select').forEach((element) => {
+            const ts = element.tomselect;
+
+            if (!ts) {
+                return;
+            }
+
+            ts.refreshOptions(false);
+            ts.positionDropdown();
+        });
+    });
+}, true);
 
 enhanceAll();

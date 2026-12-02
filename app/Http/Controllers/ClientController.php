@@ -61,6 +61,24 @@ class ClientController extends Controller
         return view('clients.show', compact('dealer', 'financials', 'totals'));
     }
 
+    public function store(Request $request)
+    {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
+        $data = $request->validate([
+            'code' => ['required', 'string', 'max:40', 'unique:dealers,code'],
+            'name' => ['required', 'string', 'max:120'],
+            'city' => ['nullable', 'string', 'max:80'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:40'],
+            'pic_name' => ['nullable', 'string', 'max:120'],
+        ]);
+
+        Dealer::create($data + ['is_active' => true]);
+
+        return back()->with('success', 'Client/dealer ditambahkan.');
+    }
+
     public function update(Request $request, Dealer $dealer)
     {
         abort_unless(auth()->user()->isAdmin(), 403);

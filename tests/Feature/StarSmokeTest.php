@@ -605,6 +605,28 @@ class StarSmokeTest extends TestCase
         $this->assertMatchesRegularExpression('/^EVT-\d{6}-\d{4}$/', $event->code);
     }
 
+    public function test_formatted_money_input_is_normalized_before_validation(): void
+    {
+        $admin = User::where('email', 'admin@star.test')->firstOrFail();
+        $dealer = \App\Models\Dealer::firstOrFail();
+
+        $this->actingAs($admin)->post('/events', [
+            'dealer_id' => $dealer->id,
+            'name' => 'Event Money Format Test',
+            'type' => 'activation',
+            'location' => 'Jakarta',
+            'city' => 'Jakarta',
+            'start_date' => now()->addDays(10)->toDateString(),
+            'end_date' => now()->addDays(11)->toDateString(),
+            'capture_mode' => 'upload_or_camera',
+            'contract_value' => '1.500.000',
+        ])->assertRedirect();
+
+        $event = Event::where('name', 'Event Money Format Test')->firstOrFail();
+
+        $this->assertSame(1500000.0, (float) $event->contract_value);
+    }
+
     public function test_invoice_number_is_generated_when_blank(): void
     {
         $finance = User::where('email', 'finance@star.test')->firstOrFail();
@@ -765,11 +787,11 @@ class StarSmokeTest extends TestCase
             ->assertDontSee('app-watermark', false);
     }
 
-    public function test_super_admin_can_create_dealer_and_user(): void
+    public function test_super_admin_and_eo_admin_can_create_client_and_user(): void
     {
         $admin = User::where('email', 'admin@star.test')->firstOrFail();
 
-        $this->actingAs($admin)->post('/master-data/dealers', [
+        $this->actingAs($admin)->post('/clients', [
             'code' => 'TEST-01',
             'name' => 'Dealer Test',
             'city' => 'Jakarta',
@@ -787,10 +809,23 @@ class StarSmokeTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'user.test@star.test']);
 
         $eo = User::where('email', 'eo@star.test')->firstOrFail();
-        $this->actingAs($eo)->post('/master-data/dealers', [
+        $this->actingAs($eo)->post('/clients', [
             'code' => 'TEST-02',
             'name' => 'Dealer EO',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('dealers', ['code' => 'TEST-02']);
+
+        $finance = User::where('email', 'finance@star.test')->firstOrFail();
+        $this->actingAs($finance)->post('/clients', [
+            'code' => 'TEST-03',
+            'name' => 'Dealer Finance',
         ])->assertForbidden();
+
+        $this->actingAs($admin)->post('/master-data/dealers', [
+            'code' => 'TEST-04',
+            'name' => 'Old Route',
+        ])->assertNotFound();
     }
 
     public function test_version_conflict_is_recorded_with_diff(): void

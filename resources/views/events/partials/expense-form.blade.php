@@ -70,7 +70,7 @@
     </div>
     <div>
         <label class="label">Harga Satuan</label>
-        <input type="number" step="0.01" name="unit_price" value="{{ old('unit_price', $form?->unit_price ?? 0) }}" class="input" required>
+        <input type="text" inputmode="decimal" autocomplete="off" data-money name="unit_price" value="{{ old('unit_price', $form?->unit_price ?? 0) }}" class="input" required>
     </div>
     <div>
         <label class="label">Payment Method</label>

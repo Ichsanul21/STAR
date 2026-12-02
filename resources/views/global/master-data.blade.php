@@ -12,7 +12,6 @@
     </div>
     @if ($isSuper)
         <div class="flex flex-wrap gap-2">
-            <button type="button" class="btn btn-secondary" data-modal-target="createDealerModal">+ Dealer</button>
             <button type="button" class="btn btn-primary" data-modal-target="createUserModal">+ User</button>
         </div>
     @endif
@@ -146,22 +145,6 @@
 @endif
 
 @if ($isSuper)
-    <x-modal id="createDealerModal" title="Tambah Dealer" size="lg">
-        <form method="POST" action="{{ route('global.dealers.store') }}" class="grid gap-3 md:grid-cols-2">
-            @csrf
-            <div><label class="label">Kode</label><input name="code" value="{{ old('code') }}" class="input" required placeholder="BDG-01"></div>
-            <div><label class="label">Nama</label><input name="name" value="{{ old('name') }}" class="input" required placeholder="Honda Bandung"></div>
-            <div><label class="label">Kota</label><input name="city" value="{{ old('city') }}" class="input" data-autocomplete data-remote="{{ route('lookup.cities') }}" data-creatable></div>
-            <div><label class="label">Telepon</label><input name="phone" value="{{ old('phone') }}" class="input"></div>
-            <div class="md:col-span-2"><label class="label">Alamat</label><input name="address" value="{{ old('address') }}" class="input"></div>
-            <div class="md:col-span-2"><label class="label">PIC</label><input name="pic_name" value="{{ old('pic_name') }}" class="input"></div>
-            <div class="flex justify-end gap-2 md:col-span-2">
-                <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
-                <button class="btn btn-primary" type="submit">Simpan Dealer</button>
-            </div>
-        </form>
-    </x-modal>
-
     <x-modal id="createUserModal" title="Tambah User" size="lg">
         <form method="POST" action="{{ route('global.users.store') }}" class="grid gap-3 md:grid-cols-2">
             @csrf

@@ -20,6 +20,10 @@ if (document.querySelector('[data-scurve]')) {
     import('./scurve');
 }
 
+if (document.querySelector('[data-money]')) {
+    import('./money');
+}
+
 if (document.querySelector('select')) {
     import('./selects');
 }
@@ -276,7 +280,10 @@ document.addEventListener('change', async (event) => {
             if (number && !number.value) number.value = json.suggested_number;
             if (amount) {
                 amount.max = json.remaining;
-                if (!amount.value || Number(amount.value) === 0) amount.value = json.remaining;
+                if (!amount.value || Number(String(amount.value).replace(/\./g, '')) === 0) {
+                    amount.value = json.remaining;
+                    amount.dispatchEvent(new Event('input', { bubbles: true }));
+                }
             }
         } catch (error) {
             // Ignore context errors.
@@ -294,6 +301,7 @@ document.addEventListener('change', async (event) => {
 
         if (amount && balance) {
             amount.value = balance;
+            amount.dispatchEvent(new Event('input', { bubbles: true }));
             amount.max = balance;
         }
     }

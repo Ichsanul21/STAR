@@ -47,7 +47,9 @@ Seed data includes 3 dealers and 3 integrated events: Jakarta (active), Bandung 
 - Conflict inbox with field-level diff (submitted vs current server values), open/resolved workflow, and reload banner on conflict.
 - Offline queue browser with retry, discard, and merge dialog (compare with current server record, apply server version/values).
 - Per-user notification preferences; default event view (cards/list) saved from the Events page.
-- Searchable selects everywhere (Tom Select) with creatable categories/units/terms; vehicle models managed by EO Admin in Master Data. Placeholders hide on open, and remote selects preload options on focus.
+- Searchable selects everywhere (Tom Select) with creatable categories/units/terms; vehicle models managed by EO Admin in Master Data. Placeholders hide on open, remote selects preload options on focus, and dialog selects recalculate options/dropdown position when the modal opens.
+- Money inputs display Indonesian thousand separators (`.`) while typing and are normalized before validation.
+- My Tasks has a direct Update Progress action per task (forward-only status, mandatory note, optional proof photo).
 - Global create modals for expenses (choose event, dependent budget item) and payments (create invoice, record payment), scoped to the user's event access.
 - Three-way per-field conflict merge (base/submitted/server) with automatic non-conflicting resolution and manual choice for disputed fields.
 - Compact one-line filter toolbars (search + selects + dates + Filter/Reset) across global pages, wrapping cleanly on smaller screens.
@@ -57,7 +59,7 @@ Seed data includes 3 dealers and 3 integrated events: Jakarta (active), Bandung 
 - Preview modal with a metadata side panel (file info, uploader, event/phase/task, GPS + OpenStreetMap embed).
 - Global search field centered in the desktop topbar (max 520px) via a 3-column grid; the burger menu only shows below 1024px.
 - Dealer/user edit plus activate/deactivate, with guards for active events and last Super Admin.
-- Client/dealer module: profile, event history, contract/invoiced/received/outstanding/P&L, create-event shortcut.
+- Client/dealer module: profile, event history, contract/invoiced/received/outstanding/P&L, create-event shortcut, and create-client modal (Super Admin/EO Admin/Dev). Creating a client lives here, not in Master Data.
 - Per-event P&L (contract value or final RAB as fallback) shown on event cards/list, workspace header, budget overview, and client detail.
 - Route-based event workspace tabs: Overview, Plan, Tasks, Finance, Documentation, Reports, Team. Only the active tab renders.
 - Task hierarchy: task group → task → checklist, weighted progress rollup, dependencies, deadline countdown badges, Jira-like Gantt (zoom, sticky columns, weekend/today markers, click-to-edit modal), S-curve planned vs actual progress, persisted draggable SVG dependency graph with drag-from-handle/connect mode (FS/SS/FF/SF + lag) + critical path.
